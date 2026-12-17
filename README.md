@@ -1,62 +1,19 @@
-# c-chess-engine — Moteur d'échecs & Arène d'IA en C
+# Moteur d’échecs en C
 
-Moteur d'échecs développé from scratch en **langage C**, accompagné d'une arène automatisée permettant de faire s'affronter différentes intelligences artificielles et de mesurer leur progression (Elo, benchmarks, analyse PGN).
+Prototype open source d’un moteur d’échecs développé en C, avec pour objectif d’ajouter progressivement la génération de coups, une interface UCI et une arène de tournois entre IA.
 
-Ce projet est open-source et conçu dans une démarche d'apprentissage autour de l'algorithmique, de l'optimisation bas niveau et de l'architecture logicielle.
+> **Statut : prototype initial.** Le projet compile et son exécutable affiche un message d’initialisation. Les règles d’échecs, les IA, UCI, l’arène et les tests automatisés restent à implémenter.
 
----
-
-## Objectifs du projet
-
-- Construire un moteur d'échecs fiable, rapide et conforme aux règles officielles.
-- Implémenter progressivement plusieurs IA aux stratégies et algorithmes variés.
-- Automatiser des tournois entre versions pour évaluer concrètement chaque optimisation.
-- Documenter l'architecture et les benchmarks pour servir de ressource pédagogique en C.
-
----
-
-## Architecture
-
-```text
-.
-├── src/        # Code source du moteur (plateau, génération de coups, recherche, UCI)
-├── include/    # Headers (.h)
-├── tests/      # Tests unitaires et validation perft
-├── arena/      # Matchs automatisés entre IA, export PGN et calcul Elo
-└── Makefile    # Compilation
-```
-
----
-
-## Roadmap
-
-### Phase 1 — Moteur d'échecs (Core)
-- [ ] Représentation du plateau (Bitboards)
-- [ ] Génération des coups légaux (roque, prise en passant, promotion)
-- [ ] Validation complète via tests `perft`
-- [ ] Support du protocole standard **UCI**
-
-### Phase 2 — Intelligences Artificielles
-- [ ] IA v1 : Coups aléatoires (baseline)
-- [ ] IA v2 : Algorithme Minimax + fonction d'évaluation matérielle
-- [ ] IA v3 : Élagage Alpha-Bêta + tri des coups (Move Ordering)
-- [ ] IA v4 : Tables de transposition (Zobrist Hashing) & recherche de quiescence
-
-### Phase 3 — Arène de tournois & Benchmarks
-- [ ] Système de matchs automatisés entre IA
-- [ ] Calcul du classement Elo relatif entre versions
-- [ ] Export des parties au format `.pgn`
-- [ ] Suivi des performances (nœuds par seconde / NPS)
-
----
-
-## Compilation & Utilisation
+## Démarrage rapide
 
 ### Prérequis
-- `gcc` ou `clang`
-- `make`
 
-### Compiler et lancer le projet
+- GCC ou Clang
+- GNU Make
+- Git
+
+### Compiler et lancer
+
 ```bash
 git clone https://github.com/mylan-poulette/c-chess-engine.git
 cd c-chess-engine
@@ -64,13 +21,57 @@ make
 make run
 ```
 
-### Lancer les tests
+La commande `make run` affiche actuellement `Chess Engine (C) - Initialisation OK`.
+
+### Tests
+
 ```bash
 make test
 ```
 
----
+La cible de test est en place, mais la suite de tests n’est pas encore implémentée.
+
+## Feuille de route
+
+Les éléments ci-dessous sont des objectifs, pas des fonctionnalités déjà disponibles.
+
+### 1. Moteur
+
+- [ ] Représentation du plateau par bitboards
+- [ ] Génération et validation des coups légaux
+- [ ] Couverture des règles spéciales : roque, prise en passant et promotion
+- [ ] Tests unitaires et validation `perft`
+- [ ] Protocole UCI
+
+### 2. Intelligence artificielle
+
+- [ ] Joueur de référence avec coups aléatoires
+- [ ] Minimax et fonction d’évaluation
+- [ ] Élagage alpha-bêta et ordonnancement des coups
+- [ ] Hachage Zobrist, tables de transposition et recherche de quiescence
+
+### 3. Arène et mesures
+
+- [ ] Matchs automatisés entre moteurs
+- [ ] Classement Elo relatif
+- [ ] Export des parties au format PGN
+- [ ] Mesure des performances (nœuds par seconde)
+
+## Structure du dépôt
+
+```text
+.
+├── src/       # Code source C (point d’entrée actuel : main.c)
+├── include/   # En-têtes du projet
+├── tests/     # Emplacement prévu pour les tests
+├── arena/     # Emplacement prévu pour l’arène de tournois
+└── Makefile   # Compilation, exécution et cible de test
+```
+
+## Contribuer
+
+Les contributions sont les bienvenues. Pour proposer une amélioration ou signaler un problème, [ouvrez une issue](https://github.com/mylan-poulette/c-chess-engine/issues). Pour une modification de code, créez une branche, vérifiez que `make` fonctionne, puis soumettez une pull request en décrivant le changement.
 
 ## Licence
 
-Ce projet est distribué sous licence **MIT** — voir le fichier [LICENSE](LICENSE) pour plus de détails.
+Distribué sous licence MIT. Consultez le fichier [LICENSE](LICENSE).
